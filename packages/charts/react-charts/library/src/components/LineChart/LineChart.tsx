@@ -576,7 +576,9 @@ export const LineChart: React.FunctionComponent<LineChartProps> = React.forwardR
                     key={circleId}
                     r={
                       currentMarkerSize
-                        ? (currentMarkerSize! * extraMaxPixels) / maxMarkerSize
+                        ? extraMaxPixels > 0
+                          ? (currentMarkerSize! * extraMaxPixels) / maxMarkerSize
+                          : 4
                         : activePoint === circleId
                         ? 5.5
                         : 3.5
@@ -781,7 +783,9 @@ export const LineChart: React.FunctionComponent<LineChartProps> = React.forwardR
                     key={`${_circleId}_${i}_${k}_marker`}
                     r={
                       markerSize
-                        ? (markerSize! * extraMaxPixels * 0.3) / maxMarkerSize
+                        ? extraMaxPixels > 0
+                          ? (markerSize! * extraMaxPixels * 0.3) / maxMarkerSize
+                          : 4
                         : activePoint === _circleId
                         ? 5.5
                         : 3.5
@@ -844,7 +848,7 @@ export const LineChart: React.FunctionComponent<LineChartProps> = React.forwardR
                     <circle
                       id={circleId}
                       key={circleId}
-                      r={currentMarkerSize ? (currentMarkerSize! * extraMaxPixels) / maxMarkerSize : 4}
+                      r={currentMarkerSize ? (extraMaxPixels > 0 ? (currentMarkerSize! * extraMaxPixels) / maxMarkerSize : 4) : 4}
                       cx={xPoint1}
                       cy={yPoint1}
                       tabIndex={isLegendSelected ? 0 : undefined}
@@ -997,7 +1001,7 @@ export const LineChart: React.FunctionComponent<LineChartProps> = React.forwardR
                         <circle
                           id={lastCircleId}
                           key={lastCircleId}
-                          r={currentMarkerSize ? (currentMarkerSize! * extraMaxPixels) / maxMarkerSize : 4}
+                          r={currentMarkerSize ? (extraMaxPixels > 0 ? (currentMarkerSize! * extraMaxPixels) / maxMarkerSize : 4) : 4}
                           cx={xPoint2}
                           cy={yPoint2}
                           tabIndex={isLegendSelected ? 0 : undefined}
